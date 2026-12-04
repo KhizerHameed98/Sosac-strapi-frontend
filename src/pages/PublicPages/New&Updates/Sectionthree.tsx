@@ -3,6 +3,7 @@ import Skeleton from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
 
 import { RecentNewsUpdate, RecentNewsUpdateService } from "@generated/index";
+import { mediaUrl } from "@/utils/media";
 
 const Sectionthree = () => {
   const [recentnews, setRecentNews] = useState<RecentNewsUpdate[]>([]);
@@ -53,7 +54,7 @@ const Sectionthree = () => {
                   <img
                     alt="Group of women celebrating around a new water well"
                     className="w-full h-48 object-cover rounded-lg mb-4 shadow-md"
-                    src={import.meta.env.VITE_APP_API_BASE_URL + item.Img?.url}
+                    src={mediaUrl(item.Img?.url)}
                   />
                   <h2 className="font-bold text-lg text-gray-800 mb-1">
                     {item.Title || "Update Title"}

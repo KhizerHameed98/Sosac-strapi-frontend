@@ -3,6 +3,7 @@ import { ProjectService, Project } from "@generated/index";
 import { toast } from "react-toastify";
 import Skeleton from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
+import { mediaUrl } from "@/utils/media";
 
 const Sectiontwo = () => {
   const [projects, setProjects] = React.useState<Project[]>([]);
@@ -71,9 +72,7 @@ const Sectiontwo = () => {
                     }`}
                   >
                     <img
-                      src={
-                        import.meta.env.VITE_APP_API_BASE_URL + item?.Photo?.url
-                      }
+                      src={mediaUrl(item?.Photo?.url)}
                       alt={item?.Title || "Project Image"}
                       className="w-full h-full object-cover rounded-lg"
                     />

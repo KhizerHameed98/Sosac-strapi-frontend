@@ -4,6 +4,7 @@ import arrow_right from "../../../assets/Dashboard/arrow-right.png";
 import { Link } from "react-router-dom";
 import Skeleton from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
+import { mediaUrl } from "@/utils/media";
 
 const Sectiontwo = () => {
   const [recentnews, setRecentNews] = useState<RecentNewsUpdate[]>([]);
@@ -60,7 +61,7 @@ const Sectiontwo = () => {
                   <img
                     alt="Group of women celebrating around a new water well"
                     className="w-full h-48 object-cover rounded-lg mb-4 shadow-md"
-                    src={import.meta.env.VITE_APP_API_BASE_URL + item.Img?.url}
+                    src={mediaUrl(item.Img?.url)}
                   />
                   <h2 className="font-bold text-lg text-gray-800 mb-1">
                     {item.Title || "Update Title"}

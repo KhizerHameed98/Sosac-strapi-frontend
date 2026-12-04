@@ -4,6 +4,7 @@ import "react-loading-skeleton/dist/skeleton.css";
 
 import { ProjectService, Project } from "@generated/index";
 import { toast } from "react-toastify";
+import { mediaUrl } from "@/utils/media";
 
 const Sectionthree = () => {
   const [projects, setProjects] = React.useState<Project[]>([]);
@@ -70,9 +71,7 @@ const Sectionthree = () => {
                     <img
                       alt="Group of women celebrating around a new water well"
                       className="w-full h-48 object-cover rounded-lg mb-4 shadow-md"
-                      src={
-                        import.meta.env.VITE_APP_API_BASE_URL + item.Photo?.url
-                      }
+                      src={mediaUrl(item.Photo?.url)}
                     />
                     <h2 className="font-bold text-lg text-gray-800 mb-1">
                       {item.Title || "Update Title"}

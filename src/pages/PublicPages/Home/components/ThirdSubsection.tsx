@@ -4,6 +4,7 @@ import { News1, News1Service } from "@generated/index";
 import { Link } from "react-router-dom";
 import Skeleton from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
+import { mediaUrl } from "@/utils/media";
 
 const ThirdSubsection = () => {
   const [news, setNews] = useState<News1[]>([]);
@@ -128,9 +129,7 @@ const ThirdSubsection = () => {
                 <img
                   alt="Card Image"
                   className="w-full h-56 object-cover"
-                  src={
-                    import.meta.env.VITE_APP_API_BASE_URL + item?.NewsPhoto?.url
-                  }
+                  src={mediaUrl(item?.NewsPhoto?.url)}
                 />
                 <div className="p-6 flex flex-col flex-grow">
                   <h3 className="text-xl font-[Helvetica] text-gray-800 mb-2">

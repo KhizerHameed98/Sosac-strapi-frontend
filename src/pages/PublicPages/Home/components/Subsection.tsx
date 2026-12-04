@@ -4,6 +4,7 @@ import { toast } from "react-toastify";
 import { Link } from "react-router-dom";
 import Skeleton from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
+import { mediaUrl } from "@/utils/media";
 
 const Sub_section = () => {
   const [project, setProject] = useState<Project[]>([]);
@@ -92,9 +93,7 @@ const Sub_section = () => {
                   <img
                     alt={item.Title || "Project Image"}
                     className="w-full h-full object-cover transition duration-300 ease-in-out group-hover:blur-sm group-hover:brightness-75 cursor-pointer"
-                    src={
-                      import.meta.env.VITE_APP_API_BASE_URL + item?.Photo?.url
-                    }
+                    src={mediaUrl(item?.Photo?.url)}
                   />
 
                   {/* Hover circle with arrow in center */}
